@@ -1,31 +1,46 @@
 import { expect, Locator, Page } from '@playwright/test';
 import { OTPHelper } from '../../helper/otpHelper';
 import { assertionText } from '../../helper/assertionText';
-import { authLocators } from '../../helper/locators';
 
 export class _loginPage {
   readonly page: Page;
+  readonly body: Locator;
   readonly usernameInput: Locator;
   readonly passwordInput: Locator;
   readonly rememberMeCheckbox: Locator;
   readonly loginButton: Locator;
+  readonly signInButton: Locator;
+  readonly forgotPasswordLink: Locator;
+  readonly resetEmailInput: Locator;
+  readonly resetSubmitButton: Locator;
   readonly otpInputs: Locator;
   readonly otpSubmitButton: Locator;
+  readonly otpOkayButton: Locator;
   readonly avatarImg: Locator;
+  readonly profileMenuButton: Locator;
+  readonly logoutMenuItem: Locator;
   readonly salesDiv: Locator;
   readonly ordersLink: Locator;
 
   constructor(page: Page) {
     this.page = page;
-    this.usernameInput = authLocators.usernameInput(page);
-    this.passwordInput = authLocators.passwordInput(page);
-    this.rememberMeCheckbox = authLocators.rememberMeCheckbox(page);
-    this.loginButton = authLocators.loginButton(page);
-    this.otpInputs = authLocators.otpInputs(page);
-    this.otpSubmitButton = authLocators.otpSubmitButton(page);
-    this.avatarImg = authLocators.avatarImg(page);
-    this.salesDiv = authLocators.salesLink(page);
-    this.ordersLink = authLocators.ordersLink(page);
+    this.body = page.locator('body');
+    this.usernameInput = page.getByPlaceholder('Enter Email').first();
+    this.passwordInput = page.getByPlaceholder(/password/i).first();
+    this.rememberMeCheckbox = page.locator('#autoLogin').first();
+    this.loginButton = page.getByRole('button', { name: /sign in/i }).first();
+    this.signInButton = page.getByRole('button', { name: 'Sign In' }).first();
+    this.forgotPasswordLink = page.getByText(/forgot password/i).first();
+    this.resetEmailInput = page.getByPlaceholder(/email/i).first();
+    this.resetSubmitButton = page.getByRole('button', { name: /send|submit|continue|reset|next/i }).first();
+    this.otpInputs = page.getByRole('textbox', { name: /OTP Input/i });
+    this.otpSubmitButton = page.getByRole('button', { name: /^verify$/i }).first();
+    this.otpOkayButton = page.getByRole('button', { name: /okay|ok|continue/i }).first();
+    this.avatarImg = page.getByRole('img', { name: /avatar/i });
+    this.profileMenuButton = page.locator('[class*="avatar"], [class*="profile"]').first();
+    this.logoutMenuItem = page.getByText(/sign out|logout|log out/i).last();
+    this.salesDiv = page.getByRole('link', { name: 'Sales' });
+    this.ordersLink = page.getByRole('link', { name: 'Orders' });
   }
 
   async login(username: string, password: string) {
@@ -39,6 +54,14 @@ export class _loginPage {
     waitForSuccess = true,
   ) {
     await this.fillCredentials(username, password);
+    if (rememberMe && await this.rememberMeCheckbox.isVisible()) {
+      await this.rememberMeCheckbox.check();
+    }
+
+    await this.signInButton.click();
+    if (waitForSuccess) {
+      await this.waitForLoginSuccess(1000);
+    }
   }
 
   async loginWith2FA(
@@ -51,46 +74,117 @@ export class _loginPage {
     await this.acknowledgeOTPSentPrompt();
     await this.waitForOTPPrompt();
 
-    const otp = OTPHelper.isValidOTPFormat(otpSecretOrCode)
-      ? otpSecretOrCode
-      : OTPHelper.generateOTP(otpSecretOrCode, 'Itibari', username);
+    const otpCandidates = OTPHelper.isValidOTPFormat(otpSecretOrCode)
+      ? [otpSecretOrCode]
+      : OTPHelper.generateOTPCandidates(otpSecretOrCode, 'Itibari', username);
 
-    await this.fillOTPInputs(otp);
-    await this.submitOTP();
-    await this.waitForLoginSuccess();
+    let lastError: unknown;
+
+    for (const otp of otpCandidates) {
+      try {
+        await this.fillOTPInputs(otp);
+        await this.submitOTP();
+        await this.waitForLoginSuccess(1000);
+        return;
+      } catch (error) {
+        lastError = error;
+      }
+    }
+
+    throw lastError || new Error('2FA verification did not complete');
   }
 
   async loginWithManual2FA(username: string, password: string, rememberMe = false) {
     await this.loginWithCredentials(username, password, rememberMe, false);
     await this.acknowledgeOTPSentPrompt();
     await this.waitForOTPPrompt();
-    await this.waitForLoginSuccess(5 * 60 * 1000);
+    await this.waitForLoginSuccess(1000);
+  }
+
+  async expectLoginFormVisible() {
+    await expect(this.usernameInput).toBeVisible({ timeout: 1000 });
+    await expect(this.passwordInput).toBeVisible({ timeout: 1000 });
+    await expect(this.loginButton).toBeVisible({ timeout: 1000 });
+  }
+
+  async requestPasswordReset(email: string) {
+    await this.forgotPasswordLink.click();
+    await this.page.waitForLoadState('networkidle');
+
+    await expect(this.resetEmailInput).toBeVisible({ timeout: 1000 });
+    await this.resetEmailInput.fill(email);
+
+    await this.resetSubmitButton.click();
+    await this.page.waitForLoadState('networkidle');
+  }
+
+  async expectPasswordResetRequestSubmitted() {
+    await expect(this.page.getByText(/check your email|one-time password|password reset/i).first()).toBeVisible({ timeout: 1000 });
+  }
+
+  async submitCredentialsAndExpectOtpPrompt(username: string, password: string) {
+    await this.loginWithCredentials(username, password, false, false);
+    await this.acknowledgeOTPSentPrompt();
+    await this.waitForOTPPrompt();
+  }
+
+  async logout() {
+    await expect(this.profileMenuButton).toBeVisible({ timeout: 1000 });
+    await this.profileMenuButton.click({ force: true });
+
+    await expect(this.logoutMenuItem).toBeVisible({ timeout: 1000 });
+    await this.logoutMenuItem.click({ force: true });
+    await this.page.waitForLoadState('networkidle');
   }
 
   private async fillCredentials(username: string, password: string) {
     await this.fillInput(this.usernameInput, username);
     await this.fillInput(this.passwordInput, password);
+
+    const usernameValue = await this.usernameInput.inputValue();
+    if (usernameValue !== username) {
+      await this.fillInput(this.usernameInput, username);
+    }
+
     await expect(this.usernameInput).toHaveValue(username);
     await expect(this.passwordInput).toHaveValue(password);
-    await authLocators.signInButton(this.page).click();
   }
 
   private async fillInput(input: Locator, value: string) {
     await input.click();
     await input.clear();
-    await input.pressSequentially(value, { delay: 50 });
+    await input.fill(value);
     await input.blur();
   }
 
-  private async acknowledgeOTPSentPrompt(timeout = 30000) {
-    const okayButton = authLocators.otpOkayButton(this.page);
+  private async acknowledgeOTPSentPrompt(timeout = 1000) {
+    const okayButton = this.otpOkayButton;
 
-    await expect(okayButton).toBeVisible({ timeout });
-    await okayButton.click();
-    await this.page.waitForURL(/verification-code|verify|otp|mfa|2fa/i, { timeout: 10000 }).catch(() => {});
+    if (await okayButton.isVisible({ timeout: 1000 })) {
+      await okayButton.click();
+      await this.page.waitForURL(/verification-code|verify|otp|mfa|2fa/i, { timeout: 1000 });
+      return;
+    }
+
+    if (await this.otpInputs.first().isVisible({ timeout: 1000 })) return;
+
+    await expect(async () => {
+      const otpVisible = await this.otpInputs.first().isVisible();
+      const okayVisible = await okayButton.isVisible();
+      const stillOnLogin = await this.isLoginFormVisible();
+
+      expect(otpVisible || okayVisible).toBeTruthy();
+      if (!otpVisible && !okayVisible) {
+        expect(stillOnLogin, 'login form should submit before OTP prompt').toBeFalsy();
+      }
+    }).toPass({ timeout });
+
+    if (await okayButton.isVisible({ timeout: 1000 })) {
+      await okayButton.click();
+    }
   }
 
-  private async waitForOTPPrompt(timeout = 30000) {
+  private async waitForOTPPrompt(timeout = 5000) {
     await expect(this.otpInputs.first()).toBeVisible({ timeout });
   }
 
@@ -108,13 +202,22 @@ export class _loginPage {
 
     if (inputCount === 1) {
       await inputs.first().fill(otp);
+      await expect(inputs.first()).toHaveValue(otp, { timeout: 1000 });
       return;
     }
 
     const digits = OTPHelper.splitOTP(otp);
     for (let index = 0; index < Math.min(inputCount, digits.length); index++) {
+      await inputs.nth(index).fill('');
       await inputs.nth(index).fill(digits[index]);
     }
+
+    await expect(async () => {
+      const values = await inputs.evaluateAll((elements) =>
+        elements.map((element) => (element as HTMLInputElement).value).join(''),
+      );
+      expect(values).toBe(otp);
+    }).toPass({ timeout: 1000 });
   }
 
   private async submitOTP() {
@@ -122,12 +225,12 @@ export class _loginPage {
     await this.otpSubmitButton.click();
   }
 
-  private async waitForLoginSuccess(timeout = 20000) {
+  private async waitForLoginSuccess(timeout: number) {
     await expect(async () => {
       const loginFormVisible = await this.isLoginFormVisible();
-      const otpPromptVisible = await this.otpInputs.first().isVisible().catch(() => false);
+      const otpPromptVisible = await this.otpInputs.first().isVisible();
       const tokenPresent = await this.hasAuthenticatedState();
-      const avatarVisible = await this.avatarImg.isVisible().catch(() => false);
+      const avatarVisible = await this.avatarImg.isVisible();
       const authenticatedUrl = /dashboard|orders|home|system|sales|user-management/i.test(this.page.url());
 
       expect(loginFormVisible, assertionText.auth.loginFormHidden).toBeFalsy();
@@ -135,17 +238,17 @@ export class _loginPage {
       expect(tokenPresent || avatarVisible || authenticatedUrl).toBeTruthy();
     }).toPass({ timeout });
 
-    await this.page.waitForLoadState('networkidle').catch(() => {});
+    await this.page.waitForLoadState('networkidle');
   }
 
   private async isLoginFormVisible() {
-    const usernameVisible = await this.usernameInput.isVisible().catch(() => false);
-    const passwordVisible = await this.passwordInput.isVisible().catch(() => false);
-    const loginButtonVisible = await this.loginButton.isVisible().catch(() => false);
+    const usernameVisible = await this.usernameInput.isVisible();
+    const passwordVisible = await this.passwordInput.isVisible();
+    const loginButtonVisible = await this.loginButton.isVisible();
     return usernameVisible && passwordVisible && loginButtonVisible;
   }
 
   private async hasAuthenticatedState() {
-    return this.page.evaluate(() => Boolean(window.localStorage.getItem('itibari_t'))).catch(() => false);
+    return this.page.evaluate(() => Boolean(window.localStorage.getItem('itibari_t')));
   }
 }

@@ -1,0 +1,282 @@
+{
+  "schema": "openai.presentation.layout/v4",
+  "unit": "px",
+  "slide": {
+    "aid": "sl/p6jr21",
+    "id": "p6jr21",
+    "slide": 24,
+    "layoutId": "7ebfb908-667c-497f-9eb9-edb8b5c54946",
+    "layoutName": "Title Slide",
+    "layoutType": "title",
+    "masterLayoutId": "6129ee6e-6085-42b5-a86b-da5c7fbe76b3",
+    "masterLayoutName": "Master",
+    "backgroundColor": "#FFFFFF",
+    "frame": {
+      "left": 0,
+      "top": 0,
+      "width": 1280,
+      "height": 720
+    }
+  },
+  "theme": {
+    "colorSchemeName": "ChatGPT",
+    "colors": {
+      "accent1": "#156082",
+      "accent2": "#E97132",
+      "accent3": "#196B24",
+      "accent4": "#0F9ED5",
+      "accent5": "#A02B93",
+      "accent6": "#4EA72E",
+      "bg1": "#FFFFFF",
+      "bg2": "#000000",
+      "tx1": "#1F1F1F",
+      "tx2": "#FFFFFF",
+      "dk1": "#000000",
+      "lt1": "#FFFFFF",
+      "dk2": "#0E2841",
+      "lt2": "#E8E8E8",
+      "hlink": "#467886",
+      "folHlink": "#96607D"
+    },
+    "typefaces": [
+      "+mn-lt"
+    ]
+  },
+  "inheritedLayers": [
+    {
+      "scope": "layout",
+      "id": "7ebfb908-667c-497f-9eb9-edb8b5c54946",
+      "name": "Title Slide",
+      "type": "title",
+      "parentLayoutId": "6129ee6e-6085-42b5-a86b-da5c7fbe76b3",
+      "elements": []
+    },
+    {
+      "scope": "master",
+      "id": "6129ee6e-6085-42b5-a86b-da5c7fbe76b3",
+      "name": "Master",
+      "type": "master",
+      "elements": []
+    }
+  ],
+  "elements": [
+    {
+      "order": 1,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/je1836pw",
+      "id": "1",
+      "bbox": [
+        56,
+        48,
+        300,
+        28
+      ],
+      "geometry": "rect",
+      "text": "MICROSERVICE UI WALKTHROUGH",
+      "textPreview": "MICROSERVICE UI WALKTHROUGH",
+      "resolvedFontSize": 12,
+      "resolvedTextStyle": {
+        "fontSize": 12,
+        "typeface": "+mn-lt",
+        "color": "#1DBA3B",
+        "bold": true,
+        "alignment": "left",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "MICROSERVICE UI WALKTHROUGH"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "MICROSERVICE UI WALKTHROUGH",
+          "resolvedTextStyle": {
+            "fontSize": 12,
+            "color": "#1DBA3B",
+            "bold": true
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "MICROSERVICE UI WALKTHROUGH",
+              "fontSize": 12,
+              "color": "#1DBA3B",
+              "bold": true
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 2,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/kfupwb61",
+      "id": "2",
+      "bbox": [
+        56,
+        104,
+        300,
+        246
+      ],
+      "geometry": "rect",
+      "text": "Categories edit or details flow opens from row actions",
+      "textPreview": "Categories edit or details flow opens from row actions",
+      "resolvedFontSize": 32,
+      "resolvedTextStyle": {
+        "fontSize": 32,
+        "typeface": "+mn-lt",
+        "color": "#17231C",
+        "bold": true,
+        "alignment": "left",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 3,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Categories edit or"
+          },
+          {
+            "index": 2,
+            "text": "details flow opens"
+          },
+          {
+            "index": 3,
+            "text": "from row actions"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Categories edit or details flow opens from row actions",
+          "resolvedTextStyle": {
+            "fontSize": 32,
+            "color": "#17231C",
+            "bold": true
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Categories edit or details flow opens from row actions",
+              "fontSize": 32,
+              "color": "#17231C",
+              "bold": true
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 3,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/5g3q5g7m",
+      "id": "3",
+      "bbox": [
+        56,
+        382,
+        300,
+        156
+      ],
+      "geometry": "rect",
+      "text": "The row menu provides a path into the available edit, view, or detail state for the selected category.",
+      "textPreview": "The row menu provides a path into the available edit, view, or detail state for the selected category.",
+      "resolvedFontSize": 18,
+      "resolvedTextStyle": {
+        "fontSize": 18,
+        "typeface": "+mn-lt",
+        "color": "#607066",
+        "alignment": "left",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 3,
+        "lines": [
+          {
+            "index": 1,
+            "text": "The row menu provides a path into"
+          },
+          {
+            "index": 2,
+            "text": "the available edit, view, or detail"
+          },
+          {
+            "index": 3,
+            "text": "state for the selected category."
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "The row menu provides a path into the available edit, view, or detail state for the selected category.",
+          "resolvedTextStyle": {
+            "fontSize": 18,
+            "color": "#607066"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "The row menu provides a path into the available edit, view, or detail state for the selected category.",
+              "fontSize": 18,
+              "color": "#607066"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 4,
+      "kind": "image",
+      "scope": "slide",
+      "aid": "im/jidgnupk",
+      "id": "4",
+      "bbox": [
+        384,
+        42,
+        840,
+        636
+      ],
+      "alt": "Categories edit or details flow opens from row actions",
+      "contentType": "image/png",
+      "imageFit": "contain",
+      "asset": {
+        "assetId": "81501bd1-6c4f-4a4d-9a4b-284d62559b3a",
+        "contentType": "image/png",
+        "byteLength": 56197
+      }
+    }
+  ],
+  "composeRuns": []
+}

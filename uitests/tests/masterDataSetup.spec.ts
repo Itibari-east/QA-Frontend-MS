@@ -1,7 +1,6 @@
 import { expect } from '@playwright/test';
 import test from '../helper/baseTest';
 import { assertionPatterns, assertionText } from '../helper/assertionText';
-import { locationManagementLocators } from '../helper/locators';
 
 const runId = Date.now().toString().slice(-6);
 const cityName = `QA City ${runId}`;
@@ -11,44 +10,56 @@ const branchName = `QA Branch ${runId}`;
 const departmentName = `QA Department ${runId}`;
 const rejectionCode = `QA-RJ-${runId}`;
 const permissionGroupName = `QA Master Data ${runId}`;
-
-const countryCandidates = [
-  { name: 'Andorra', option: /andorra/i },
-  { name: 'Angola', option: /angola/i },
-  { name: 'Anguilla', option: /anguilla/i },
-  { name: 'Antarctica', option: /antarctica/i },
-  { name: 'Antigua And Barbuda', option: /antigua and barbuda/i },
+const countryName = 'Tanzania';
+const dependencyCountryCandidates = [
+  { name: 'Uganda', option: /Uganda/i },
+  { name: 'Kenya', option: /Kenya/i },
+  { name: 'Rwanda', option: /Rwanda/i },
+  { name: 'Burundi', option: /Burundi/i },
+  { name: 'Zambia', option: /Zambia/i },
+  { name: 'Malawi', option: /Malawi/i },
 ];
+let dependencyCountryName = '';
 
-test.describe.serial('Master data setup flow', { tag: '@master-data' }, () => {
+test.describe.serial('Management master data - core CRUD setup', { tag: '@master-data' }, () => {
   test.setTimeout(120000);
 
-  let countryName = '';
-
-  test.skip('Create a country', async ({ locationManagementPage }) => {
-    countryName = await locationManagementPage.createCountryFromCandidates(countryCandidates);
+  test('uses Tanzania as the country prerequisite', async ({ locationManagementPage }) => {
+    await locationManagementPage.expectSearchFinds('/system/countries', countryName);
   });
 
-  test('Create a city mapped to the country', async ({ locationManagementPage }) => {
+  test('creates a city mapped to the country', async ({ locationManagementPage }) => {
     await locationManagementPage.createCity(countryName, cityName, cityCode);
   });
 
-  test('Create a district mapped to the city', async ({ locationManagementPage }) => {
+  test('creates a district mapped to the city', async ({ locationManagementPage }) => {
     await locationManagementPage.createDistrict(cityName, districtName);
   });
 
-  test('Create a branch mapped to the district', async ({ locationManagementPage, page }) => {
+  test('creates a branch mapped to the district', async ({ locationManagementPage }) => {
     await locationManagementPage.createBranch(districtName, branchName);
-
-    await page.goto('/system/branch', { waitUntil: 'domcontentloaded' });
-    await expect(locationManagementLocators.rowContaining(page, branchName)).toContainText(districtName);
+    await locationManagementPage.expectRowContains('/system/branch', branchName, districtName);
   });
 
-  test('Create a department', async ({ locationManagementPage }) => {
+  test('shows dependency counts before deactivating a country', async ({ locationManagementPage }) => {
+    const dependencyRunId = `${runId}${Math.floor(Math.random() * 1000)}`;
+    dependencyCountryName = await locationManagementPage.createCountryFromCandidates(dependencyCountryCandidates);
+    const linkedCityName = `QA Dep City ${dependencyRunId}`;
+    const linkedDistrictName = `QA Dep District ${dependencyRunId}`;
+    const linkedBranchName = `QA Dep Branch ${dependencyRunId}`;
+
+    await locationManagementPage.createCity(dependencyCountryName, linkedCityName, `QD${dependencyRunId.slice(-4)}`);
+    await locationManagementPage.createDistrict(linkedCityName, linkedDistrictName);
+    await locationManagementPage.createBranch(linkedDistrictName, linkedBranchName);
+
+    await locationManagementPage.expectCountryDeactivationDependencyCounts(dependencyCountryName);
+  });
+
+  test('creates a department', async ({ locationManagementPage }) => {
     await locationManagementPage.createDepartment(departmentName);
   });
 
-  test('Create a rejection code', async ({ locationManagementPage }) => {
+  test('creates a rejection code', async ({ locationManagementPage }) => {
     test.setTimeout(240000);
     await locationManagementPage.createRejectionCode(
       rejectionCode,
@@ -57,7 +68,17 @@ test.describe.serial('Master data setup flow', { tag: '@master-data' }, () => {
     );
   });
 
-  test.skip('Search finds created setup records', async ({ locationManagementPage }) => {
+  test('keeps visible management table columns populated', async ({ locationManagementPage }) => {
+    await locationManagementPage.expectVisibleTableColumnsHaveDetails('/system/countries');
+    await locationManagementPage.expectVisibleTableColumnsHaveDetails('/system/cities');
+    await locationManagementPage.expectVisibleTableColumnsHaveDetails('/system/districts');
+    await locationManagementPage.expectVisibleTableColumnsHaveDetails('/system/branch');
+    await locationManagementPage.expectVisibleTableColumnsHaveDetails('/system/departments');
+    await locationManagementPage.expectVisibleTableColumnsHaveDetails('/system/reason-codes');
+  });
+
+  // skip: search UX not yet finalized for all entity types
+  test.skip('search finds created setup records', async ({ locationManagementPage }) => {
     await locationManagementPage.expectSearchFinds('/system/countries', countryName);
     await locationManagementPage.expectSearchFinds('/system/cities', cityName);
     await locationManagementPage.expectSearchFinds('/system/districts', districtName);
@@ -66,7 +87,8 @@ test.describe.serial('Master data setup flow', { tag: '@master-data' }, () => {
     await locationManagementPage.expectSearchFinds('/system/reason-codes', rejectionCode);
   });
 
-  test.skip('Search handles no-result values without leaking stale rows', async ({ locationManagementPage }) => {
+  // skip: search UX not yet finalized for all entity types
+  test.skip('search handles no-result values without leaking stale rows', async ({ locationManagementPage }) => {
     const missingTerm = `missing-${runId}-not-present`;
 
     await locationManagementPage.expectSearchNoResults('/system/countries', missingTerm);
@@ -75,7 +97,8 @@ test.describe.serial('Master data setup flow', { tag: '@master-data' }, () => {
     await locationManagementPage.expectSearchNoResults('/system/reason-codes', missingTerm);
   });
 
-  test.skip('Sort setup tables where supported', async ({ locationManagementPage }) => {
+  // skip: sort UX not yet finalized for all entity types
+  test.skip('sorts setup tables where supported', async ({ locationManagementPage }) => {
     await locationManagementPage.expectSortWorks('/system/countries', /country|name/i);
     await locationManagementPage.expectSortWorks('/system/cities', /city|name/i);
     await locationManagementPage.expectSortWorks('/system/districts', /district|region|name/i);
@@ -84,14 +107,15 @@ test.describe.serial('Master data setup flow', { tag: '@master-data' }, () => {
     await locationManagementPage.expectSortWorks('/system/reason-codes', /code|reason/i);
   });
 
-  test.skip('Filter setup tables where supported', async ({ locationManagementPage }) => {
+  // skip: filter UX not yet finalized for all entity types
+  test.skip('opens setup table filters where supported', async ({ locationManagementPage }) => {
     await locationManagementPage.expectFilterOpens('/system/cities', /country/i);
     await locationManagementPage.expectFilterOpens('/system/districts', /city/i);
     await locationManagementPage.expectFilterOpens('/system/branch', /district|region/i);
     await locationManagementPage.expectFilterOpens('/system/reason-codes', /department|module/i);
   });
 
-  test('Create a permission group with permissions', async ({
+  test('creates a permission group with permissions', async ({
     rolesAndPermissionsPage,
   }) => {
     test.setTimeout(240000);

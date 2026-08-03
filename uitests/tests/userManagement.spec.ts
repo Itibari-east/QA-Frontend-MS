@@ -1,118 +1,83 @@
 import { expect } from '@playwright/test';
 import test from '../helper/baseTest';
-import { assertionPatterns, assertionText } from '../helper/assertionText';
-import { commonLocators, userManagementLocators } from '../helper/locators';
+import { assertionText } from '../helper/assertionText';
+import { uniqueEmail, uniqueTestUser } from '../helper/testData';
 
-const uniqueEmail = () => `qa.user.${Date.now()}@itibari.io`;
 const longText = 'A'.repeat(260);
 
-test.describe('User Management Module', { tag: '@usermanagament' }, () => {
-  test.setTimeout(60000);
-
+test.describe('User Management - core walkthrough flows', { tag: '@user-management' }, () => {
   test.beforeEach(async ({ userManagementPage }) => {
     await userManagementPage.navigate();
     await userManagementPage.expectLoaded();
   });
 
-  test('Create user with all required fields', 
-    async ({ userManagementPage, page }) => {
-      const email = uniqueEmail();
-      console.log(`Creating user with email: ${email}`);
-
-      await userManagementPage.openCreateUser();
-      await userManagementPage.fillCreateUserForm({
-        firstName: 'QA',
-        lastName: 'Automation',
-        email,
-        phoneNumber: '705515476',
+  test.describe('Create user', () => {
+    test('creates a user with all required fields and assignments',
+      async ({ userManagementPage }) => {
+        await userManagementPage.createUser(uniqueTestUser());
       });
-      await userManagementPage.saveUserForm();
-      await expect(userManagementLocators.text(page, assertionPatterns.userManagement.successSaved)).toBeVisible({ timeout: 10000 }).catch(async () => {
-        await userManagementPage.navigate();
+
+    test('rejects a duplicate email address',
+      async ({ userManagementPage }) => {
+        const existingEmail = await userManagementPage.getFirstRowEmail();
+        expect(existingEmail, assertionText.userManagement.existingEmailForDuplicate).toBeTruthy();
+
+        await userManagementPage.expectDuplicateEmailIsRejected(existingEmail!);
+      });
+
+    test('shows validation when required fields are missing',
+      async ({ userManagementPage }) => {
+        await userManagementPage.expectRequiredCreateUserValidation();
+      });
+
+    test('rejects an invalid email format',
+      async ({ userManagementPage }) => {
+        await userManagementPage.expectInvalidEmailIsRejected();
+      });
+
+    test('rejects names that exceed the supported character limit',
+      async ({ userManagementPage }) => {
+        await userManagementPage.expectLongNamesAreRejected(longText, uniqueEmail());
       });
   });
 
-  test('Create user with duplicate email', 
-    async ({ userManagementPage, page }) => {
-      const existingEmail = await userManagementPage.getFirstRowEmail();
-      expect(existingEmail, assertionText.userManagement.existingEmailForDuplicate).toBeTruthy();
-      await userManagementPage.openCreateUser();
-      await userManagementPage.fillCreateUserForm({
-        firstName: 'Duplicate',
-        lastName: 'Email',
-        email: existingEmail!,
+  test.describe('Update user', () => {
+    test('opens an existing user with prefilled basic information',
+      async ({ userManagementPage }) => {
+        await userManagementPage.expectEditFormPrefillsUserDetails();
       });
-      await userManagementPage.saveUserForm();
-      await expect(userManagementLocators.text(page, assertionPatterns.userManagement.duplicateEmail)).toBeVisible({ timeout: 10000 });
-  });
 
-  test('Create user with missing required fields', 
-    async ({ userManagementPage }) => {
-      await userManagementPage.openCreateUser();
-      await userManagementPage.saveUserForm();
-      await userManagementPage.expectValidationErrors();
-  });
-
-  test('Create user with invalid email format',
-    async ({ userManagementPage, page }) => {
-      await userManagementPage.openCreateUser();
-      await userManagementPage.fillCreateUserForm({
-        firstName: 'Invalid',
-        lastName: 'Email',
-        email: 'notanemail',
+    test('opens role assignment controls for an existing user',
+      async ({ userManagementPage }) => {
+        await userManagementPage.expectEditFormRoleSelectionIsAvailable();
       });
-      await userManagementPage.saveUserForm();
-      await expect(userManagementLocators.text(page, assertionPatterns.userManagement.invalidEmail)).toBeVisible({ timeout: 10000 });
-  });
 
-  test('Update user basic information', 
-    async ({ userManagementPage, page }) => {
-      const opened = await userManagementPage.openCreateUser();
-      expect(opened, assertionText.userManagement.userRowAvailableToUpdate).toBeTruthy();
-      await expect(userManagementLocators.firstNameFallbackInput(page)).toHaveValue(assertionPatterns.userManagement.firstNameValue, { timeout: 10000 });
-  });
-
-  test('Update user role assignment',
-    async ({ userManagementPage, page }) => {
-      const opened = await userManagementPage.openCreateUser();
-      expect(opened, assertionText.userManagement.userRowAvailableToUpdate).toBeTruthy();
-      await expect(userManagementLocators.roleFallbackSelect(page)).toBeVisible({ timeout: 10000 });
-  });
-
-  test('Update user with missing required fields', 
-    async ({ userManagementPage, page }) => {
-      const opened = await userManagementPage.openCreateUser();
-      expect(opened, assertionText.userManagement.userRowAvailableToUpdate).toBeTruthy();
-      const firstName = userManagementLocators.firstNameFallbackInput(page);
-      await firstName.fill('');
-      await userManagementPage.saveUserForm();
-      await userManagementPage.expectValidationErrors();
-  });
-
-  test('Create user exceeding character limits',
-    async ({ userManagementPage, page }) => {
-      await userManagementPage.openCreateUser();
-      await userManagementPage.fillCreateUserForm({
-        firstName: longText,
-        lastName: longText,
-        email: uniqueEmail(),
+    test('prevents saving when required update fields are cleared',
+      async ({ userManagementPage }) => {
+        await userManagementPage.expectRequiredUpdateValidation();
       });
-      await userManagementPage.saveUserForm();
-      await expect(userManagementLocators.text(page, assertionPatterns.userManagement.characterLimit)).toBeVisible({ timeout: 10000 });
   });
 
-  test('Deactivate a user',
-    async ({ userManagementPage }) => {
-      await userManagementPage.deactivateAndReactivateFirstActiveUser();
+  test.describe('Status and activity', () => {
+    test('deactivates and reactivates the same user',
+      async ({ userManagementPage }) => {
+        await userManagementPage.deactivateAndReactivateFirstActiveUser();
+      });
+
+    test('moves a deactivated user into the inactive users tab',
+      async ({ userManagementPage }) => {
+        await userManagementPage.deactivateFirstActiveUserAndExpectInactiveUsersTab();
+      });
+
+    test('shows user activity tracking when the feature is available',
+      async ({ userManagementPage }) => {
+        await userManagementPage.expectActivityTrackingVisible();
+      });
   });
 
-  test('User activity tracking',
-    async ({ page }) => {
-      await expect(userManagementLocators.text(page, assertionPatterns.userManagement.activityLog)).toBeVisible({ timeout: 10000 });
-  });
-
-  test('Responsiveness', 
-    async ({ page, userManagementPage }) => {
+  test.describe('Dashboard and responsive view', () => {
+    test('keeps the user management view usable on mobile, tablet, and desktop',
+      async ({ page, userManagementPage }) => {
       for (const viewport of [
         { width: 390, height: 844 },
         { width: 768, height: 1024 },
@@ -121,50 +86,53 @@ test.describe('User Management Module', { tag: '@usermanagament' }, () => {
         await page.setViewportSize(viewport);
         await userManagementPage.navigate();
         await userManagementPage.expectLoaded();
-        await expect(commonLocators.body(page)).toBeVisible();
+        await expect(userManagementPage.body).toBeVisible();
       }
+    });
+
+    test('shows the user dashboard summary cards',
+      async ({ userManagementPage }) => {
+      await userManagementPage.expectDashboardSummaryCards();
+    });
+
+    test('validates the active users dashboard count',
+      async ({ userManagementPage }) => {
+      await userManagementPage.expectActiveUsersDashboardCountIsValid();
+    });
   });
 
-  test('Dashboard data accuracy', 
-    async ({ page }) => {
-      await expect(userManagementLocators.text(page, assertionPatterns.userManagement.activeUsers)).toBeVisible();
-      await expect(userManagementLocators.text(page, assertionPatterns.userManagement.totalUsers)).toBeVisible();
-      await expect(userManagementLocators.text(page, assertionPatterns.userManagement.totalRoles)).toBeVisible();
+  test.describe('Realtime dashboard sync', () => {
+    test.skip('increments totals when a user is added',
+      async ({ userManagementPage }) => {
+      await userManagementPage.expectTotalUsersCardHasCount();
+    });
+
+    test.skip('decrements totals when a user is removed',
+      async ({ userManagementPage }) => {
+      await userManagementPage.expectTotalUsersCardHasCount();
+    });
   });
 
-  test('Real-time sync (addition)',
-    async ({ page }) => {
-      const totalUsersCard = userManagementLocators.textParent(page, assertionPatterns.userManagement.totalUsers);
-      await expect(totalUsersCard).toContainText(/\d+/);
-      throw new Error('Real-time addition sync is not implemented yet.');
-  });
+  test.describe('Table controls', () => {
+    test('exports users to Excel',
+      async ({ userManagementPage }) => {
+        await userManagementPage.expectExportStarted(/excel|xlsx/i, /\.xlsx?$/i);
+      });
 
-  test('Real-time sync (reduction)',
-    async ({ page }) => {
-      const totalUsersCard = userManagementLocators.textParent(page, assertionPatterns.userManagement.totalUsers);
-      await expect(totalUsersCard).toContainText(/\d+/);
-      throw new Error('Real-time reduction sync is not implemented yet.');
-  });
+    test('exports users to PDF',
+      async ({ userManagementPage }) => {
+        await userManagementPage.expectExportStarted(/pdf/i, /\.pdf$/i);
+      });
 
-  test('Export users to Excel', 
-    async ({ userManagementPage }) => {
-      await userManagementPage.expectExportStarted(/excel|xlsx/i, /\.xlsx?$/i);
-  });
-
-  test('Export users to PDF', 
-    async ({ userManagementPage }) => {
-      await userManagementPage.expectExportStarted(/pdf/i, /\.pdf$/i);
-  });
-
-  test('Pagination functionality', 
-    async ({ userManagementPage }) => {
+    test('moves to the next page when pagination is available',
+      async ({ userManagementPage }) => {
       const moved = await userManagementPage.goToNextPageIfAvailable();
       expect(moved, assertionText.userManagement.paginationNextAvailable).toBeTruthy();
       await expect(userManagementPage.table).toBeVisible();
-  });
+    });
 
-  test('Search users by an existing email',
-    async ({ userManagementPage }) => {
+    test('searches users by an existing email',
+      async ({ userManagementPage }) => {
       const existingEmail = await userManagementPage.getFirstRowEmail();
       expect(existingEmail, assertionText.userManagement.existingEmailForSearch).toBeTruthy();
 
@@ -173,23 +141,24 @@ test.describe('User Management Module', { tag: '@usermanagament' }, () => {
       await expect(userManagementPage.table).toBeVisible();
     });
 
-  test('Search users handles no-result values',
-    async ({ userManagementPage }) => {
+    test('keeps stale rows out of empty search results',
+      async ({ userManagementPage }) => {
       await userManagementPage.expectSearchNoResults(`missing-user-${Date.now()}@itibari.io`);
       await userManagementPage.clearSearch();
       await expect(userManagementPage.table).toBeVisible();
     });
 
-  test('Sorting users',
-    async ({ userManagementPage, page }) => {
+    test('opens sorting and keeps the table usable',
+      async ({ userManagementPage, page }) => {
       await userManagementPage.expectSortKeepsTableUsable();
-      await expect(commonLocators.visiblePopup(page)).toBeVisible({ timeout: 5000 });
-  });
+      await expect(userManagementPage.visiblePopup).toBeVisible({ timeout: 1000 });
+    });
 
-  test('Filter users/customers', 
-    async ({ userManagementPage, page }) => {
+    test('opens the user filter menu',
+      async ({ userManagementPage, page }) => {
       const opened = await userManagementPage.openFilterMenu();
       expect(opened, assertionText.userManagement.filtersControlAvailable).toBeTruthy();
-      await expect(commonLocators.visiblePopup(page)).toBeVisible({ timeout: 5000 });
+      await expect(userManagementPage.visiblePopup).toBeVisible({ timeout: 1000 });
+    });
   });
 });

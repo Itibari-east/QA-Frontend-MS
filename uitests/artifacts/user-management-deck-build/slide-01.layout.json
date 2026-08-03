@@ -1,0 +1,314 @@
+{
+  "schema": "openai.presentation.layout/v4",
+  "unit": "px",
+  "slide": {
+    "aid": "sl/30427z",
+    "id": "30427z",
+    "slide": 1,
+    "layoutId": "7ebfb908-667c-497f-9eb9-edb8b5c54946",
+    "layoutName": "Title Slide",
+    "layoutType": "title",
+    "masterLayoutId": "6129ee6e-6085-42b5-a86b-da5c7fbe76b3",
+    "masterLayoutName": "Master",
+    "backgroundColor": "#EEF8F1",
+    "frame": {
+      "left": 0,
+      "top": 0,
+      "width": 1280,
+      "height": 720
+    }
+  },
+  "theme": {
+    "colorSchemeName": "ChatGPT",
+    "colors": {
+      "accent1": "#156082",
+      "accent2": "#E97132",
+      "accent3": "#196B24",
+      "accent4": "#0F9ED5",
+      "accent5": "#A02B93",
+      "accent6": "#4EA72E",
+      "bg1": "#FFFFFF",
+      "bg2": "#000000",
+      "tx1": "#1F1F1F",
+      "tx2": "#FFFFFF",
+      "dk1": "#000000",
+      "lt1": "#FFFFFF",
+      "dk2": "#0E2841",
+      "lt2": "#E8E8E8",
+      "hlink": "#467886",
+      "folHlink": "#96607D"
+    },
+    "typefaces": [
+      "+mn-lt"
+    ]
+  },
+  "inheritedLayers": [
+    {
+      "scope": "layout",
+      "id": "7ebfb908-667c-497f-9eb9-edb8b5c54946",
+      "name": "Title Slide",
+      "type": "title",
+      "parentLayoutId": "6129ee6e-6085-42b5-a86b-da5c7fbe76b3",
+      "elements": []
+    },
+    {
+      "scope": "master",
+      "id": "6129ee6e-6085-42b5-a86b-da5c7fbe76b3",
+      "name": "Master",
+      "type": "master",
+      "elements": []
+    }
+  ],
+  "elements": [
+    {
+      "order": 1,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/a9wbuh0n",
+      "id": "1",
+      "bbox": [
+        56,
+        76,
+        560,
+        48
+      ],
+      "geometry": "rect",
+      "text": "Itibari Microservice UI",
+      "textPreview": "Itibari Microservice UI",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "color": "#1DBA3B",
+        "bold": true,
+        "alignment": "left",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Itibari Microservice UI"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Itibari Microservice UI",
+          "resolvedTextStyle": {
+            "fontSize": 24,
+            "color": "#1DBA3B",
+            "bold": true
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Itibari Microservice UI",
+              "fontSize": 24,
+              "color": "#1DBA3B",
+              "bold": true
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 2,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/xcnu5wze",
+      "id": "2",
+      "bbox": [
+        56,
+        168,
+        900,
+        150
+      ],
+      "geometry": "rect",
+      "text": "Microservice UI walkthrough",
+      "textPreview": "Microservice UI walkthrough",
+      "resolvedFontSize": 52,
+      "resolvedTextStyle": {
+        "fontSize": 52,
+        "typeface": "+mn-lt",
+        "color": "#17231C",
+        "bold": true,
+        "alignment": "left",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Microservice UI walkthrough"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Microservice UI walkthrough",
+          "resolvedTextStyle": {
+            "fontSize": 52,
+            "color": "#17231C",
+            "bold": true
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Microservice UI walkthrough",
+              "fontSize": 52,
+              "color": "#17231C",
+              "bold": true
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 3,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/wbetwrit",
+      "id": "3",
+      "bbox": [
+        56,
+        342,
+        860,
+        96
+      ],
+      "geometry": "rect",
+      "text": "A guided view of the main Microservice UI flows across authentication, Commercials, Warehouse, Geofencing, User Management, master data, Roles, and Permission Groups.",
+      "textPreview": "A guided view of the main Microservice UI flows across authentication, Commercials, Warehouse, Geofencing, User Management, master data, ...",
+      "resolvedFontSize": 24,
+      "resolvedTextStyle": {
+        "fontSize": 24,
+        "typeface": "+mn-lt",
+        "color": "#607066",
+        "alignment": "left",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 3,
+        "lines": [
+          {
+            "index": 1,
+            "text": "A guided view of the main Microservice UI flows across authentication,"
+          },
+          {
+            "index": 2,
+            "text": "Commercials, Warehouse, Geofencing, User Management, master data,"
+          },
+          {
+            "index": 3,
+            "text": "Roles, and Permission Groups."
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "A guided view of the main Microservice UI flows across authentication, Commercials, Warehouse, Geofencing, User Management, master data, Roles, and Permission Groups.",
+          "resolvedTextStyle": {
+            "fontSize": 24,
+            "color": "#607066"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "A guided view of the main Microservice UI flows across authentication, Commercials, Warehouse, Geofencing, User Management, master data, Roles, and Permission Groups.",
+              "fontSize": 24,
+              "color": "#607066"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 4,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/n6lszmhc",
+      "id": "4",
+      "bbox": [
+        56,
+        586,
+        480,
+        32
+      ],
+      "geometry": "rect",
+      "text": "Environment: micro-dev.itibari.io",
+      "textPreview": "Environment: micro-dev.itibari.io",
+      "resolvedFontSize": 16,
+      "resolvedTextStyle": {
+        "fontSize": 16,
+        "typeface": "+mn-lt",
+        "color": "#17231C",
+        "bold": true,
+        "alignment": "left",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Environment: micro-dev.itibari.io"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Environment: micro-dev.itibari.io",
+          "resolvedTextStyle": {
+            "fontSize": 16,
+            "color": "#17231C",
+            "bold": true
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Environment: micro-dev.itibari.io",
+              "fontSize": 16,
+              "color": "#17231C",
+              "bold": true
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    }
+  ],
+  "composeRuns": []
+}

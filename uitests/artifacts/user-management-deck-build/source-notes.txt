@@ -1,0 +1,9 @@
+Sources:
+- Live QA frontend: https://micro-dev.itibari.io/system/user-management
+- Auth visual evidence: /Users/kipropsilot/Desktop/itibariAutomation/QA-Frontend/uitests/artifacts/auth-core-screenshots
+- Commercials visual evidence: /Users/kipropsilot/Desktop/itibariAutomation/QA-Frontend/uitests/artifacts/commercials-core-screenshots
+- Warehouse visual evidence: /Users/kipropsilot/Desktop/itibariAutomation/QA-Frontend/uitests/artifacts/warehouse-core-screenshots
+- Geofencing visual evidence: /Users/kipropsilot/Desktop/itibariAutomation/QA-Frontend/uitests/artifacts/geofence-core-screenshots
+- User Management visual evidence: /Users/kipropsilot/Desktop/itibariAutomation/QA-Frontend/uitests/artifacts/user-management-screenshots
+- Management master-data visual evidence: /Users/kipropsilot/Desktop/itibariAutomation/QA-Frontend/uitests/artifacts/management-core-screenshots
+- No external research claims were used.

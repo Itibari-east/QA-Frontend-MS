@@ -1,0 +1,290 @@
+{
+  "schema": "openai.presentation.layout/v4",
+  "unit": "px",
+  "slide": {
+    "aid": "sl/luvmzy",
+    "id": "luvmzy",
+    "slide": 90,
+    "layoutId": "7ebfb908-667c-497f-9eb9-edb8b5c54946",
+    "layoutName": "Title Slide",
+    "layoutType": "title",
+    "masterLayoutId": "6129ee6e-6085-42b5-a86b-da5c7fbe76b3",
+    "masterLayoutName": "Master",
+    "backgroundColor": "#FFFFFF",
+    "frame": {
+      "left": 0,
+      "top": 0,
+      "width": 1280,
+      "height": 720
+    }
+  },
+  "theme": {
+    "colorSchemeName": "ChatGPT",
+    "colors": {
+      "accent1": "#156082",
+      "accent2": "#E97132",
+      "accent3": "#196B24",
+      "accent4": "#0F9ED5",
+      "accent5": "#A02B93",
+      "accent6": "#4EA72E",
+      "bg1": "#FFFFFF",
+      "bg2": "#000000",
+      "tx1": "#1F1F1F",
+      "tx2": "#FFFFFF",
+      "dk1": "#000000",
+      "lt1": "#FFFFFF",
+      "dk2": "#0E2841",
+      "lt2": "#E8E8E8",
+      "hlink": "#467886",
+      "folHlink": "#96607D"
+    },
+    "typefaces": [
+      "+mn-lt"
+    ]
+  },
+  "inheritedLayers": [
+    {
+      "scope": "layout",
+      "id": "7ebfb908-667c-497f-9eb9-edb8b5c54946",
+      "name": "Title Slide",
+      "type": "title",
+      "parentLayoutId": "6129ee6e-6085-42b5-a86b-da5c7fbe76b3",
+      "elements": []
+    },
+    {
+      "scope": "master",
+      "id": "6129ee6e-6085-42b5-a86b-da5c7fbe76b3",
+      "name": "Master",
+      "type": "master",
+      "elements": []
+    }
+  ],
+  "elements": [
+    {
+      "order": 1,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/ru1032p0",
+      "id": "1",
+      "bbox": [
+        56,
+        48,
+        300,
+        28
+      ],
+      "geometry": "rect",
+      "text": "MICROSERVICE UI WALKTHROUGH",
+      "textPreview": "MICROSERVICE UI WALKTHROUGH",
+      "resolvedFontSize": 12,
+      "resolvedTextStyle": {
+        "fontSize": 12,
+        "typeface": "+mn-lt",
+        "color": "#1DBA3B",
+        "bold": true,
+        "alignment": "left",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "MICROSERVICE UI WALKTHROUGH"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "MICROSERVICE UI WALKTHROUGH",
+          "resolvedTextStyle": {
+            "fontSize": 12,
+            "color": "#1DBA3B",
+            "bold": true
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "MICROSERVICE UI WALKTHROUGH",
+              "fontSize": 12,
+              "color": "#1DBA3B",
+              "bold": true
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 2,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/cvahwnql",
+      "id": "2",
+      "bbox": [
+        56,
+        104,
+        300,
+        246
+      ],
+      "geometry": "rect",
+      "text": "Countries show delete or deactivate options in the row menu",
+      "textPreview": "Countries show delete or deactivate options in the row menu",
+      "resolvedFontSize": 32,
+      "resolvedTextStyle": {
+        "fontSize": 32,
+        "typeface": "+mn-lt",
+        "color": "#17231C",
+        "bold": true,
+        "alignment": "left",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 5,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Countries show"
+          },
+          {
+            "index": 2,
+            "text": "delete or"
+          },
+          {
+            "index": 3,
+            "text": "deactivate"
+          },
+          {
+            "index": 4,
+            "text": "options in the row"
+          },
+          {
+            "index": 5,
+            "text": "menu"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Countries show delete or deactivate options in the row menu",
+          "resolvedTextStyle": {
+            "fontSize": 32,
+            "color": "#17231C",
+            "bold": true
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Countries show delete or deactivate options in the row menu",
+              "fontSize": 32,
+              "color": "#17231C",
+              "bold": true
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 3,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/dwji5s76",
+      "id": "3",
+      "bbox": [
+        56,
+        382,
+        300,
+        156
+      ],
+      "geometry": "rect",
+      "text": "The menu shows the available record controls while leaving shared QA data unchanged.",
+      "textPreview": "The menu shows the available record controls while leaving shared QA data unchanged.",
+      "resolvedFontSize": 18,
+      "resolvedTextStyle": {
+        "fontSize": 18,
+        "typeface": "+mn-lt",
+        "color": "#607066",
+        "alignment": "left",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 3,
+        "lines": [
+          {
+            "index": 1,
+            "text": "The menu shows the available"
+          },
+          {
+            "index": 2,
+            "text": "record controls while leaving"
+          },
+          {
+            "index": 3,
+            "text": "shared QA data unchanged."
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "The menu shows the available record controls while leaving shared QA data unchanged.",
+          "resolvedTextStyle": {
+            "fontSize": 18,
+            "color": "#607066"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "The menu shows the available record controls while leaving shared QA data unchanged.",
+              "fontSize": 18,
+              "color": "#607066"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 4,
+      "kind": "image",
+      "scope": "slide",
+      "aid": "im/3ypk3edo",
+      "id": "4",
+      "bbox": [
+        384,
+        42,
+        840,
+        636
+      ],
+      "alt": "Countries show delete or deactivate options in the row menu",
+      "contentType": "image/png",
+      "imageFit": "contain",
+      "asset": {
+        "assetId": "2a4e19ca-7f57-4667-92ab-c95024eb270b",
+        "contentType": "image/png",
+        "byteLength": 79352
+      }
+    }
+  ],
+  "composeRuns": []
+}

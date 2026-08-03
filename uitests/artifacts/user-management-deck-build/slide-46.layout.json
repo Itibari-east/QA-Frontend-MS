@@ -1,0 +1,282 @@
+{
+  "schema": "openai.presentation.layout/v4",
+  "unit": "px",
+  "slide": {
+    "aid": "sl/mw1aa1",
+    "id": "mw1aa1",
+    "slide": 46,
+    "layoutId": "7ebfb908-667c-497f-9eb9-edb8b5c54946",
+    "layoutName": "Title Slide",
+    "layoutType": "title",
+    "masterLayoutId": "6129ee6e-6085-42b5-a86b-da5c7fbe76b3",
+    "masterLayoutName": "Master",
+    "backgroundColor": "#FFFFFF",
+    "frame": {
+      "left": 0,
+      "top": 0,
+      "width": 1280,
+      "height": 720
+    }
+  },
+  "theme": {
+    "colorSchemeName": "ChatGPT",
+    "colors": {
+      "accent1": "#156082",
+      "accent2": "#E97132",
+      "accent3": "#196B24",
+      "accent4": "#0F9ED5",
+      "accent5": "#A02B93",
+      "accent6": "#4EA72E",
+      "bg1": "#FFFFFF",
+      "bg2": "#000000",
+      "tx1": "#1F1F1F",
+      "tx2": "#FFFFFF",
+      "dk1": "#000000",
+      "lt1": "#FFFFFF",
+      "dk2": "#0E2841",
+      "lt2": "#E8E8E8",
+      "hlink": "#467886",
+      "folHlink": "#96607D"
+    },
+    "typefaces": [
+      "+mn-lt"
+    ]
+  },
+  "inheritedLayers": [
+    {
+      "scope": "layout",
+      "id": "7ebfb908-667c-497f-9eb9-edb8b5c54946",
+      "name": "Title Slide",
+      "type": "title",
+      "parentLayoutId": "6129ee6e-6085-42b5-a86b-da5c7fbe76b3",
+      "elements": []
+    },
+    {
+      "scope": "master",
+      "id": "6129ee6e-6085-42b5-a86b-da5c7fbe76b3",
+      "name": "Master",
+      "type": "master",
+      "elements": []
+    }
+  ],
+  "elements": [
+    {
+      "order": 1,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/yh0b61gn",
+      "id": "1",
+      "bbox": [
+        56,
+        48,
+        300,
+        28
+      ],
+      "geometry": "rect",
+      "text": "MICROSERVICE UI WALKTHROUGH",
+      "textPreview": "MICROSERVICE UI WALKTHROUGH",
+      "resolvedFontSize": 12,
+      "resolvedTextStyle": {
+        "fontSize": 12,
+        "typeface": "+mn-lt",
+        "color": "#1DBA3B",
+        "bold": true,
+        "alignment": "left",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "MICROSERVICE UI WALKTHROUGH"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "MICROSERVICE UI WALKTHROUGH",
+          "resolvedTextStyle": {
+            "fontSize": 12,
+            "color": "#1DBA3B",
+            "bold": true
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "MICROSERVICE UI WALKTHROUGH",
+              "fontSize": 12,
+              "color": "#1DBA3B",
+              "bold": true
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 2,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/lkruhgzy",
+      "id": "2",
+      "bbox": [
+        56,
+        104,
+        300,
+        246
+      ],
+      "geometry": "rect",
+      "text": "Quarantine warehouse flow is still pending",
+      "textPreview": "Quarantine warehouse flow is still pending",
+      "resolvedFontSize": 32,
+      "resolvedTextStyle": {
+        "fontSize": 32,
+        "typeface": "+mn-lt",
+        "color": "#17231C",
+        "bold": true,
+        "alignment": "left",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 3,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Quarantine"
+          },
+          {
+            "index": 2,
+            "text": "warehouse flow is"
+          },
+          {
+            "index": 3,
+            "text": "still pending"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Quarantine warehouse flow is still pending",
+          "resolvedTextStyle": {
+            "fontSize": 32,
+            "color": "#17231C",
+            "bold": true
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Quarantine warehouse flow is still pending",
+              "fontSize": 32,
+              "color": "#17231C",
+              "bold": true
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 3,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/0jit8byd",
+      "id": "3",
+      "bbox": [
+        56,
+        382,
+        300,
+        156
+      ],
+      "geometry": "rect",
+      "text": "The Add Quarantine Warehouse action is visible, but it did not open a separate quarantine flow.",
+      "textPreview": "The Add Quarantine Warehouse action is visible, but it did not open a separate quarantine flow.",
+      "resolvedFontSize": 18,
+      "resolvedTextStyle": {
+        "fontSize": 18,
+        "typeface": "+mn-lt",
+        "color": "#607066",
+        "alignment": "left",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        }
+      },
+      "textLayout": {
+        "lineCount": 3,
+        "lines": [
+          {
+            "index": 1,
+            "text": "The Add Quarantine Warehouse"
+          },
+          {
+            "index": 2,
+            "text": "action is visible, but it did not open"
+          },
+          {
+            "index": 3,
+            "text": "a separate quarantine flow."
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "The Add Quarantine Warehouse action is visible, but it did not open a separate quarantine flow.",
+          "resolvedTextStyle": {
+            "fontSize": 18,
+            "color": "#607066"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "The Add Quarantine Warehouse action is visible, but it did not open a separate quarantine flow.",
+              "fontSize": 18,
+              "color": "#607066"
+            }
+          ],
+          "marginLeft": 0
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 4,
+      "kind": "image",
+      "scope": "slide",
+      "aid": "im/ad8769sb",
+      "id": "4",
+      "bbox": [
+        384,
+        42,
+        840,
+        636
+      ],
+      "alt": "Quarantine warehouse flow is still pending",
+      "contentType": "image/png",
+      "imageFit": "contain",
+      "asset": {
+        "assetId": "670bdd5a-6f44-4d18-8500-7afdd1068716",
+        "contentType": "image/png",
+        "byteLength": 109318
+      }
+    }
+  ],
+  "composeRuns": []
+}

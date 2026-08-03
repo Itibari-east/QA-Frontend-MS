@@ -15,7 +15,7 @@ const sendResultsValue = shouldReportToSlack
   : 'off';
 
 const config: PlaywrightTestConfig = {
-  timeout: 300000,
+  timeout: 30000,
   expect: {
     timeout: 5000,
   },
@@ -70,6 +70,7 @@ const config: PlaywrightTestConfig = {
     {
       name: 'chromium-auth',
       use: { ...devices['Desktop Chrome'], storageState: authFile },
+      dependencies: ['setup'],
     },
     {
       name: 'chromium',
