@@ -33,7 +33,11 @@ export class _loginPage {
     this.forgotPasswordLink = page.getByText(/forgot password/i).first();
     this.resetEmailInput = page.getByPlaceholder(/email/i).first();
     this.resetSubmitButton = page.getByRole('button', { name: /send|submit|continue|reset|next/i }).first();
-    this.otpInputs = page.getByRole('textbox', { name: /OTP Input/i });
+    this.otpInputs = page.getByRole('textbox', { name: /OTP Input/i })
+      .or(page.locator('input[autocomplete="one-time-code"]'))
+      .or(page.locator('input[inputmode="numeric"]'))
+      .or(page.locator('input[maxlength="1"]'))
+      .or(page.locator('input[name*="otp" i], input[name*="code" i], input[id*="otp" i], input[id*="code" i]'));
     this.otpSubmitButton = page.getByRole('button', { name: /^verify$/i }).first();
     this.otpOkayButton = page.getByRole('button', { name: /okay|ok|continue/i }).first();
     this.avatarImg = page.getByRole('img', { name: /avatar/i });
@@ -157,12 +161,12 @@ export class _loginPage {
     await input.blur();
   }
 
-  private async acknowledgeOTPSentPrompt(timeout = 1000) {
+  private async acknowledgeOTPSentPrompt(timeout = 5000) {
     const okayButton = this.otpOkayButton;
 
-    if (await okayButton.isVisible({ timeout: 1000 })) {
+    if (await okayButton.isVisible({ timeout })) {
       await okayButton.click();
-      await this.page.waitForURL(/verification-code|verify|otp|mfa|2fa/i, { timeout: 1000 });
+      await this.page.waitForURL(/verification-code|verify|otp|mfa|2fa/i, { timeout });
       return;
     }
 
