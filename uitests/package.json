@@ -12,6 +12,8 @@
     "test:login": "playwright test tests/login.spec.ts --project=chromium-auth",
     "test:master-data": "playwright test tests/masterDataSetup.spec.ts --project=chromium-auth --workers=1",
     "test:roles-permissions": "playwright test tests/rolesPermissions.spec.ts --project=chromium-auth --workers=1",
+    "test:banks": "playwright test tests/accountingBanks.spec.ts --project=chromium-auth --workers=1",
+    "test:geofencing": "playwright test tests/geofencing.spec.ts --project=chromium-auth --workers=1",
     "test:user-management": "playwright test tests/userManagement.spec.ts --project=chromium-auth --workers=1",
     "test:user-management:all": "playwright test tests/userManagement.spec.ts --project=chromium-auth --workers=1"
   },
